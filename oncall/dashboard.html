@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="5"><title>SOC On-Call Line</title>
+<style>
+:root{{--bg:#0b1020;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--txt:#e7ecf5;--mut:#93a1b8;--cyan:#38d9f5;--vio:#9b7bff;--red:#ff5d73;--amb:#ffb547;--grn:#3ddc97}}
+*{{box-sizing:border-box}}body{{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;color:var(--txt);
+background:radial-gradient(1200px 600px at 10% -10%,#1d2a5a 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#3a1d5a 0,transparent 55%),var(--bg);min-height:100vh}}
+header{{padding:28px 32px 8px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}}
+.logo{{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--vio));display:grid;place-items:center;font-size:22px}}
+h1{{margin:0;font-size:22px}}.sub{{color:var(--mut);font-size:13px}}
+.pills{{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}}.pill{{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px}}
+main{{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;padding:20px 32px 40px}}@media(max-width:900px){{main{{grid-template-columns:1fr}}}}
+section{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px)}}
+h2{{margin:0 0 12px;font-size:15px;color:var(--cyan);letter-spacing:.04em;text-transform:uppercase}}
+table{{width:100%;border-collapse:collapse;font-size:13.5px}}td{{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}}
+.sev{{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}}.critical{{background:#ff5d7333;color:var(--red)}}.high{{background:#ffb54733;color:var(--amb)}}
+.medium{{background:#38d9f533;color:var(--cyan)}}.low{{background:#3ddc9733;color:var(--grn)}}
+code{{color:var(--vio)}}.ok{{color:var(--grn)}}.bad{{color:var(--red)}}
+.flow{{display:flex;gap:8px;flex-wrap:wrap;margin:6px 32px 0}}.step{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px}}
+.step b{{color:var(--cyan)}}
+</style></head><body>
+<header><div class="logo">📞</div><div><h1>SOC On-Call Line</h1><div class="sub">Call in, hear the masked alert, ask the handbook, decide out loud. Built on Twilio Conversation Relay.</div></div>
+<div class="pills"><span class="pill">Brain: {brain}</span><span class="pill">Open alerts: {n}</span><span class="pill">Audit chain: {chain}</span></div></header>
+<div class="flow"><div class="step"><b>1</b> PIN on keypad</div><div class="step"><b>2</b> Masked alert read aloud</div><div class="step"><b>3</b> Handbook answer by voice</div><div class="step"><b>4</b> Agent proposes</div><div class="step"><b>5</b> Analyst says "confirm"</div><div class="step"><b>6</b> Hash-chained log</div></div>
+<main><section><h2>Shift queue (masked)</h2><table>{rows}</table></section>
+<section><h2>Audit log (latest first)</h2><table>{log}</table></section></main></body></html>
